@@ -9,7 +9,7 @@
   },
   "sources": {
     "bxi_pci_drv": {
-      "commit": "f376883cf38b3ba3b3c63777dc7dde52038b95bd",
+      "commit": "d047bafe848c2f74c1715235dd6da5b815ed1fb3",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "files": {
@@ -18,7 +18,7 @@
       }
     },
     "bxi_ros2_pkg_src": {
-      "commit": "38e6676cd2bf1715acf3cf2feb6a974ceac74b1f",
+      "commit": "1952353592a9b27253fd4dcf4da4a84c100bde27",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
