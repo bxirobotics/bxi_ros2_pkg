@@ -4,7 +4,7 @@
     "commit": "e92b1124547098d9e0de1c6f4e8b030a2a7bf950",
     "files": {
       "lib/hardware_elf3/can_test": "89398a8bd8e975472ca7c9fe0210595d026b31b202d824539f9df593b6b341f0",
-      "lib/mujoco/lib/libmujoco.so.3.5.0": "53e9985b59009e6644c8c38f55a85328a91ab5ef179f808c8d2bd4394b41d7e0"
+      "lib/mujoco/lib/libmujoco.so.4.0.1": "032c4f2d81efffe9e64d598f024c08c86e8b1881ba206409df32681cc33999b6"
     }
   },
   "sources": {
@@ -18,7 +18,7 @@
       }
     },
     "bxi_ros2_pkg_src": {
-      "commit": "1952353592a9b27253fd4dcf4da4a84c100bde27",
+      "commit": "6a6ed337a93fe4dcd08e210fa145d065c5c006d2",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
