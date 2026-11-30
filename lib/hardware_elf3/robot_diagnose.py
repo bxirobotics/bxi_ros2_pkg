@@ -7,6 +7,13 @@ from dataclasses import dataclass, replace
 
 INFO, WARNING, ERROR, EMERGENCY = range(4)
 PRIORITIES = ("info", "warning", "error", "emergency")
+BLOCKING_MASK = 0x2000
+BLOCKING_CONDITIONS = {
+    "FPGA_NOT_FOUND", "HW_INIT_FAILED", "EXAMPLE_INIT_FAILED",
+    "COMMAND_TIMEOUT", "SAFE_MODE", "MOTOR_CONTROL_ERROR",
+    "ACTUATOR_NO_DATA", "ACTUATOR_COMMAND_NO_DATA",
+    "IMU_PROTECTION", "CONTROL_FATAL", "CONTROL_STALLED", "ATTITUDE_PROTECTION",
+}
 # condition: (priority, type, problem). Problem 0 is reserved; active=False recovers.
 CONDITIONS = {
     "FPGA_NOT_FOUND": (ERROR, 1, 1),
@@ -72,10 +79,10 @@ CONDITIONS = {
 }
 
 
-def encode(priority, kind, state):
+def encode(priority, kind, state, blocking=False):
     if not (0 <= priority <= 3 and 1 <= kind <= 127 and 0 <= state <= 31):
         raise ValueError("invalid diagnostic priority/type/state")
-    return (priority << 14) | (kind << 5) | state
+    return (priority << 14) | (BLOCKING_MASK if blocking else 0) | (kind << 5) | state
 
 
 @dataclass(frozen=True)
@@ -90,7 +97,10 @@ class Event:
 
     @property
     def code(self):
-        return encode(self.priority, self.kind, self.state)
+        # Only the hardware-wide feedback timeout aborts the startup self-test.
+        blocking = (self.condition in BLOCKING_CONDITIONS
+                    or self.name.strip("/") == "hardware/FEEDBACK_TIMEOUT")
+        return encode(self.priority, self.kind, self.state, blocking)
 
 
 class RobotDiagnose:

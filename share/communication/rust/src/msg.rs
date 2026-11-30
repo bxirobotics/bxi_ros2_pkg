@@ -291,7 +291,7 @@ pub struct DiagnosticEvent {
     #[allow(missing_docs)]
     pub source: std::string::String,
 
-    /// Bits 15..14 priority, 13..12 reserved=0, 11..5 type, 4..0 problem.
+    /// Bits 15..14 priority, 13 blocks start/operation, 12 reserved=0, 11..5 type, 4..0 problem.
     /// Keep the original code on recovery; problem 0 is reserved.
     pub code: u16,
 
