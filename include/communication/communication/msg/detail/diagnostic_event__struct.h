@@ -29,7 +29,7 @@ extern "C"
 typedef struct communication__msg__DiagnosticEvent
 {
   rosidl_runtime_c__String source;
-  /// Bits 15..14 priority, 13..12 reserved=0, 11..5 type, 4..0 problem.
+  /// Bits 15..14 priority, 13 blocks start/operation, 12 reserved=0, 11..5 type, 4..0 problem.
   /// Keep the original code on recovery; problem 0 is reserved.
   uint16_t code;
   /// true: occurred, false: recovered. Unchanged problems are not repeated.
