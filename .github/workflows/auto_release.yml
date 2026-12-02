@@ -77,3 +77,14 @@ jobs:
           port: ${{ secrets.SSH_PORT || 22 }}
           source: bxi_ros2_pkg_${{ env.tag_name }}.tar.gz,bxi_ros2_pkg_${{ env.tag_name }}.tar.gz.sha256
           target: ${{ secrets.DEPLOY_PATH }}/arm64/bxi_ros2_pkg
+
+      - name: Keep the three newest download versions
+        shell: bash
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USERNAME: ${{ secrets.SSH_USERNAME }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          bash .github/scripts/prune-downloads.sh "arm64/bxi_ros2_pkg" bxi_ros2_pkg_ .tar.gz
