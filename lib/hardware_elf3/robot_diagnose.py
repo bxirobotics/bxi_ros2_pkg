@@ -304,6 +304,7 @@ def main(args=None):
                     self.subscribe(MotionCommands, "/motion_commands", self.on_motion)
             self.image_type = CameraInfo
             self.sensor_qos = qos_profile_sensor_data
+            self.next_graph_check = 0.0
             self.timer = self.create_timer(0.05, self.check)
 
         def subscribe(self, kind, topic, callback, qos=None):
@@ -390,16 +391,21 @@ def main(args=None):
 
         def check(self):
             self.engine.tick()
-            if self.example and time.monotonic() - self.engine.started > self.engine.startup_grace:
-                services = dict(self.get_service_names_and_types())
-                self.engine.set("hardware", "RESET_SERVICE_MISSING", self.reset_service not in services, "robot_reset service unavailable")
+            now = time.monotonic()
+            # DDS 全图服务与话题发现开销较高，节流至 1Hz，而心跳超时诊断仍维持 20Hz
+            if (self.example or self.camera) and now >= self.next_graph_check:
+                self.next_graph_check = now + 1.0
+                if self.example and now - self.engine.started > self.engine.startup_grace:
+                    services = dict(self.get_service_names_and_types())
+                    self.engine.set("hardware", "RESET_SERVICE_MISSING", self.reset_service not in services, "robot_reset service unavailable")
+                if self.camera:
+                    for topic, types in self.get_topic_names_and_types():
+                        if topic.startswith(self.prefix + "/") and "sensor_msgs/msg/CameraInfo" in types and topic not in self.images:
+                            self.engine.watch(topic, "CAMERA_STREAM_TIMEOUT", 3.0, startup_grace=3.0)
+                            self.images[topic] = self.create_subscription(self.image_type, topic, lambda msg, topic=topic: self.on_image(topic, msg), self.sensor_qos)
             if self.camera:
-                for topic, types in self.get_topic_names_and_types():
-                    if topic.startswith(self.prefix + "/") and "sensor_msgs/msg/CameraInfo" in types and topic not in self.images:
-                        self.engine.watch(topic, "CAMERA_STREAM_TIMEOUT", 3.0, startup_grace=3.0)
-                        self.images[topic] = self.create_subscription(self.image_type, topic, lambda msg, topic=topic: self.on_image(topic, msg), self.sensor_qos)
                 timeout = self.engine.startup_grace if not self.images else 3.0
-                self.engine.set("camera", "CAMERA_NO_DATA", time.monotonic() - self.camera_started > timeout, "No camera frame metadata received")
+                self.engine.set("camera", "CAMERA_NO_DATA", now - self.camera_started > timeout, "No camera frame metadata received")
 
     rclpy.init(args=args)
     node = DiagnoseNode()

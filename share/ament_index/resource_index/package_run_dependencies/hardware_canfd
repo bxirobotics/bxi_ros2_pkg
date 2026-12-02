@@ -1,1 +1,1 @@
-rclcpp;communication;hardware_elf3;ros2launch;ament_lint_auto;ament_lint_common
+hardware_elf3;ros2launch;ament_lint_auto;ament_lint_common

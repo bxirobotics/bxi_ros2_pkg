@@ -12,11 +12,10 @@ def generate_launch_description():
                 output="screen",
                 emulate_tty=True,
                 parameters=[
-                    {"hardware_config/imu": False},      #start imu
-                    {"hardware_config/motor_pwr": False}, #motor poweron
-                    {"hardware_config/motor_disable": 0x0}, #motor disable none
+                    {"hardware_config/imu": False},
+                    {"hardware_config/motor_pwr": False},
+                    {"hardware_config/motor_disable": 0x0},
                 ],
-                arguments=[("__log_level:=debug")],
             ),
         ]
     )

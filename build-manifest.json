@@ -18,7 +18,7 @@
       }
     },
     "bxi_ros2_pkg_src": {
-      "commit": "d0bdcb9a41531b36d96077f1ea799ac61306f116",
+      "commit": "52320272010bd9e46f05fc9ec015692ace300699",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
