@@ -9,16 +9,16 @@
   },
   "sources": {
     "bxi_pci_drv": {
-      "commit": "b5abd7fac80ff5dcd33d3d50fa75733edd6a1427",
+      "commit": "29e4f6b096e3a1e3422f278d31ab3506749629b5",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "files": {
-        "lib/bxi_pci_drv.h": "ba19a5dca54c84748777f70a813c92499e2c214da3da9a1835151c83caee5f2f",
-        "lib/libbxi_pci_drv_arm.a": "bd023ecbb40de7aab4eeb3aee312353cc0df1183eb0798db4d0007dd6e5b8d40"
+        "lib/bxi_pci_drv.h": "f92e0863ed9c13029d19ab711040ca09ca3ccf755c36e9acad143b659d9c93ff",
+        "lib/libbxi_pci_drv_arm.a": "271bdeef80ceeadf0f17570a16cc9c2f6af5cbe6f28eb9eab4a01e505dc67842"
       }
     },
     "bxi_ros2_pkg_src": {
-      "commit": "c760df4807e9bf4062b274ef036bf118090afa90",
+      "commit": "5d9c61633cf0008b8b2ef872a441fe402039ea3b",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
