@@ -9,16 +9,16 @@
   },
   "sources": {
     "bxi_pci_drv": {
-      "commit": "29e4f6b096e3a1e3422f278d31ab3506749629b5",
+      "commit": "f37203f46ed2c2a31e4f70642f7ff2fbc2a6f68a",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "files": {
         "lib/bxi_pci_drv.h": "f92e0863ed9c13029d19ab711040ca09ca3ccf755c36e9acad143b659d9c93ff",
-        "lib/libbxi_pci_drv.a": "4c3d78e67378fc5a412d89ff4c1a0141fa88f9b7dd695e4715021010372e4fbd"
+        "lib/libbxi_pci_drv.a": "28d99ed5cb4de695833be8d40c4be33c8ddcbbb9e07145af3472de4b94194f37"
       }
     },
     "bxi_ros2_pkg_src": {
-      "commit": "5d9c61633cf0008b8b2ef872a441fe402039ea3b",
+      "commit": "fba1320073050fb3f9f21ce141f65ef65f99db5a",
       "dirty": false,
       "changes_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
